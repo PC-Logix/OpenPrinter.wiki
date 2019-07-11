@@ -1,5 +1,7 @@
 # OpenPrinter
 
+The printer requires [Ink Cartridges](inkCartridges) in the left slots and paper in the right slot to print. The top Slot is the input Slot for scanning Pages/Books. The 9 Slots on the bottom are the printer output.
+
 ![](https://i.imgur.com/NqtIXM6.png)
 * 4x Iron Nugget
 * 2x Redstone
