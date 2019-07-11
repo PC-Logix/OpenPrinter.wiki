@@ -1,6 +1,6 @@
 # OpenPrinter
 ```lua
-op = component.openprinter
+op = require("component").openprinter
 op.writeln("String",[0xHEXCOLOR],["center"])
 ```
  
