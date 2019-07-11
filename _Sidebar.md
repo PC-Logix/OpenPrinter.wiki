@@ -1,6 +1,6 @@
 ## Blocks
 * [File Cabinet](fileCabinet)
-* [OpenPrinter](printer)
+* [Open Printer](printer)
 * [Shredder](shredder)
 
 ## Items
