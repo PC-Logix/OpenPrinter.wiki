@@ -5,4 +5,4 @@
 
 ## Items
 * [Folder](folder)
-* [Ink Cartridges](inkCartidges)
+* [Ink Cartridges](inkCartridges)
