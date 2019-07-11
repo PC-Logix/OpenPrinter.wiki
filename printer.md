@@ -1,4 +1,13 @@
 # OpenPrinter
+
+![](https://i.imgur.com/NqtIXM6.png)
+* 4x Iron Nugget
+* 2x Redstone
+* 2x OpenComputers Microchip Tier1
+* 1x OpenComputers PCB
+
+## Methods
+
 ```lua
 op = require("component").openprinter
 op.writeln("String",[0xHEXCOLOR],["center"])
@@ -28,6 +37,21 @@ op.clear()
 Will clear everything set by previous calls to op.writeln()
 
 ```lua
-op.print()
+op.print():boolean
 ```
 Calling this method will print all previous calls to writeln to the printer.
+
+```lua
+op.scan():table
+```
+scans a printed page and returns the lines as table
+
+```lua
+op.scanLine(Integer:lineNumber):String
+```
+scans the given line from a printed page
+
+```lua
+op.scanBook():table
+```
+scans a book and returns its as table (vanilla and bibliocraft BigBook are currently supported)
