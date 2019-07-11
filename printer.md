@@ -4,7 +4,7 @@ op = component.openprinter
 op.writeln("String",[0xHEXCOLOR],["center"])
 ```
  
-Color, and center are optional, format is 0xRRGGBB, using this will add one use of your color ink cartridge, center will attempt to render the string in the center of the page, instead of left justified.  you CAN use Minecraft's chat formatting control codes with calls to writeln, http://minecraft.gam...ormatting_codes  EACH CALL to a COLOR set will add one use of the color ink cartridge, calls to format codes will NOT.
+Color, and center are optional, format is 0xRRGGBB, using this will add one use of your color ink cartridge, center will attempt to render the string in the center of the page, instead of left justified.  you CAN use Minecraft's chat formatting control codes with calls to writeln, [Minecraft Color Codes](https://minecraft.gamepedia.com/Formatting_codes)  EACH CALL to a COLOR set will add one use of the color ink cartridge, calls to format codes will NOT.
 
 ```lua
 op.setTitle("String")
