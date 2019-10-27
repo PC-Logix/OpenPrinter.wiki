@@ -4,5 +4,6 @@
 * [Shredder](shredder)
 
 ## Items
+* [Briefcase](briefcase)
 * [Folder](folder)
 * [Ink Cartridges](inkCartridges)
