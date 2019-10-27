@@ -6,4 +6,4 @@ provides 18 Slots of Inventory space for Items that cant be placed in the world 
 * 2x Leather
 * 1x Iron Nugget
 
-can be placed in the World while sneaking and picked up with rightclick while sneaking.
+can be placed in the World while sneaking and picked up with rightclick while sneaking or by breaking the block.
