@@ -1,3 +1,3 @@
 Oh shiver me timber, I can add custom footers!
 ## Zoinks!
-- Random
+I'm a random person by the way.
