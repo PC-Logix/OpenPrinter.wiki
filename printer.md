@@ -57,6 +57,33 @@ op.writeln("This is a signed book.")
 op.printAndSign("My Book", "Michi")
 ```
 
+Empty maps can also be loaded into the paper input slot. Image jobs produce filled vanilla maps in ordinary output slots and take 20 color-ink uses per map. They do not use folders.
+
+```lua
+op.printMap({
+  {0xFF0000, 0x00FF00},
+  {0x0000FF, 0xFFFFFF}
+}, {title = "Four colors", copies = 2, dither = false})
+```
+
+`printMap` accepts a sequential table of RGB-number rows, up to 128 by 128 pixels. The image is scaled to the map and can use the `title`, `copies`, and `dither` options.
+
+```lua
+local file = io.open("picture.png", "rb")
+local data = file:read("*a")
+file:close()
+op.printImage(data, {
+  title = "Picture",
+  fit = "contain", -- contain, cover, or stretch
+  filter = "bicubic", -- nearest, bilinear, or bicubic
+  background = 0xFFFFFF,
+  dither = true,
+  copies = 1
+})
+```
+
+`printImage` accepts PNG, JPEG, GIF, and BMP data. Encoded images are limited to 8 MiB, 4096 by 4096 pixels, and 16 megapixels. The green OpenPrinter Copy Tool includes a `printmap` program for local files and HTTP(S) URLs.
+
 The queue can be inspected or cancelled without adding controls to the printer GUI:
 
 ```lua
