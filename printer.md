@@ -2,6 +2,8 @@
 
 The printer requires [Ink Cartridges](inkCartridges) in the left slots and paper in the right slot to print. The top Slot is the input Slot for scanning Pages/Books. The 9 Slots on the bottom are the printer output.
 
+Printed pages are automatically placed into the first [Folder](folder) in the output slots that has room. Any number of folders may be loaded. If all folders are full, empty ordinary output slots are still used. Books always use an ordinary output slot.
+
 ![](https://i.imgur.com/NqtIXM6.png)
 * 4x Iron Nugget
 * 2x Redstone
@@ -41,7 +43,31 @@ Will clear everything set by previous calls to op.writeln()
 ```lua
 op.print():boolean
 ```
-Calling this method will print all previous calls to writeln to the printer.
+Queues all previous calls to `writeln` for printing. The call returns when the job is queued; the printer then takes 0.5 seconds for a one-page print. Each copy is processed separately.
+
+When a writable book is in the paper input slot, the buffered text is appended to that book instead of producing a Printed Page. Book jobs take between 0.5 seconds for one page and 10 seconds for a full 100-page book, ramping up with the number of pages being added. Books only accept plain black text. When the job is complete, the writable book is moved to an ordinary output slot.
+
+```lua
+op.printAndSign(String:title[, String:author][, Integer:copyCount]):boolean
+```
+Queues a writable-book print and seals the completed book as a vanilla Written Book. The author defaults to `OpenPrinter`.
+
+```lua
+op.writeln("This is a signed book.")
+op.printAndSign("My Book", "Michi")
+```
+
+The queue can be inspected or cancelled without adding controls to the printer GUI:
+
+```lua
+op.getPrintQueue():table
+op.clearPrintQueue():Integer
+op.removePrintJob(Integer:index):boolean
+```
+
+`getPrintQueue` returns jobs with their `type`, `pages`, `copiesCompleted`, `copiesRemaining`, `progress`, `duration`, and `status`. The first job may be `printing`, `queued`, or `waiting`; waiting jobs also include a `blocker` message. `clearPrintQueue` cancels all jobs, including the active one. `removePrintJob` uses a one-based queue index.
+
+OpenComputers also has an **OpenPrinter Queue Tool** blue program disk. Its program supports `printerQueue` to list jobs, `printerQueue clear` to cancel all jobs, and `printerQueue remove <index>` to cancel one job. The existing green OpenPrinter Copy Tool remains available for Xerox-style page copying.
 
 ```lua
 op.scan():table
